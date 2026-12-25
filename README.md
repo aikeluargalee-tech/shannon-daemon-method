@@ -34,6 +34,20 @@ python scripts/update_monitor.py
 
 Data is fetched from public Binance Spot market endpoints (`data-api.binance.vision` with fallbacks to `api.binance.com` and `api1.binance.com`). Historical `4h` windows for candidate breakout days are cached in `data/backtest_h4_cache.json`.
 
+## Project Paper
+
+- Full documentation: [`docs/PROJECT_PAPER.md`](docs/PROJECT_PAPER.md)
+
+## Full Recovery Backup
+
+Create a self-contained, SHA-256-verified recovery `.zip` (including full Git history in `recovery/repo.bundle`, secret scan, manifest, `verify_backup.py`, and `RESTORE.md`):
+
+```bash
+python scripts/create_backup.py
+```
+
+Output is written to `backups/shannon-daemon-method-recovery-<YYYYMMDD-HHMM>UTC.zip` (ignored by Git).
+
 ## Disclaimers
 
 - **Paper trading only.** All strategy thresholds are research rules, not financial advice.
