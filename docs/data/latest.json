@@ -1,0 +1,668 @@
+{
+  "schema_version": "1.0",
+  "brand": "Shannon Daemon Method",
+  "codename_note": "Asymmetric BTC Failed-Breakout Rotation v1.0 (NOT classic 50/50 Shannon's Demon rebalancing)",
+  "mode": "PAPER_TRADING_ONLY",
+  "symbol": "BTCUSDT",
+  "venue": "Binance Spot (public data)",
+  "pack_number": 1,
+  "generated_at_iso_utc": "2026-12-25T03:45:34Z",
+  "generated_at_utc": "2026-12-25 03:45 UTC",
+  "generated_at_myt": "2026-12-25 11:45 MYT (UTC+8)",
+  "data_health": {
+    "ok": true,
+    "status": "HEALTHY",
+    "issues": [],
+    "daily": {
+      "ok": true,
+      "count": 3417,
+      "latest_open_utc": "2026-12-24 00:00 UTC",
+      "latest_date_utc": "2026-12-24",
+      "gaps_count": 0,
+      "gaps": [],
+      "zero_volume_recent": 0,
+      "stale_hours": 3.76,
+      "issues": []
+    },
+    "h4": {
+      "ok": true,
+      "count": 60,
+      "latest_open_utc": "2026-12-24 20:00 UTC",
+      "latest_date_utc": "2026-12-24",
+      "gaps_count": 0,
+      "gaps": [],
+      "zero_volume_recent": 0,
+      "stale_hours": 3.76,
+      "issues": []
+    },
+    "sources": [
+      "https://data-api.binance.vision"
+    ]
+  },
+  "p22_1": {
+    "status": "HOLD",
+    "status_reason": "No failed breakout above prior ATH on the latest completed UTC daily candle.",
+    "latest_daily_candle": {
+      "date_utc": "2026-12-24",
+      "open_time_utc": "2026-12-24 00:00 UTC",
+      "close_myt": "2026-12-25 08:00 MYT (UTC+8)",
+      "open": 47067.7,
+      "high": 49964.84,
+      "low": 46889.68,
+      "close": 49212.94,
+      "volume": 30220.46,
+      "taker_buy_share_pct": 52.37
+    },
+    "levels_candidate_day": {
+      "A": 126199.63,
+      "M": 46382.23,
+      "ext_10_level": 51020.45,
+      "high_vs_ext_10_pct": -2.07
+    },
+    "levels_next_day": {
+      "A": 126199.63,
+      "M": 46567.88,
+      "ext_10_level": 51224.66,
+      "dist_to_A_pct": -61.0,
+      "dist_to_M_pct": 5.68
+    },
+    "gates": {
+      "daily_breakout": false,
+      "daily_failed_close": true,
+      "daily_setup_hit": false,
+      "crash_warning_clear": true,
+      "data_health_ok": true,
+      "not_paused": true
+    },
+    "retest": null,
+    "live_sizing": null,
+    "worked_example_ref": {
+      "A": 162000.0,
+      "M": 145000.0,
+      "R": 165000.0,
+      "S": 160000.0,
+      "fee": 0.0015,
+      "B": 159520.36,
+      "gain_per_btc": 14520.36,
+      "risk_per_btc": 5479.64,
+      "rr_ratio": 2.6499,
+      "price_in_band": true,
+      "positive_diffs": true,
+      "rr_ok": true,
+      "E": 206000.0,
+      "cap_10pct_btc": 0.1,
+      "cap_10k_btc": 0.0625,
+      "cap_risk_btc": 0.187969,
+      "binding_cap": "10,000 USDT cap",
+      "qty_raw_btc": 0.0625,
+      "qty_btc": 0.0625,
+      "btc_remaining": 0.9375,
+      "gross_usdt": 10000.0,
+      "net_proceeds_usdt": 9985.0,
+      "planned_gain_usdt": 907.52,
+      "planned_risk_usdt": 342.48,
+      "min_notional_ok": true,
+      "valid": true
+    },
+    "checklist": [
+      {
+        "step": 1,
+        "name": "Freeze A (prior ATH) & M (20d SMA)",
+        "state": "PASS",
+        "detail": "Candidate day 2026-12-24: A = $126,199.63, M = $46,382.23 (next day: A = $126,199.63, M = $46,567.88)"
+      },
+      {
+        "step": 2,
+        "name": "Daily failed breakout (High > A, ≥ 1.10×M, M < Close < A)",
+        "state": "WAIT",
+        "detail": "High $49,964.84 vs A $126,199.63 & 1.10×M $51,020.45; Close $49,212.94 (Low $46,889.68)"
+      },
+      {
+        "step": 3,
+        "name": "4h failed retest (within 6 bars, taker-buy < 50%, no cancel)",
+        "state": "N/A",
+        "detail": "Armed only after a failed daily breakout close."
+      },
+      {
+        "step": 4,
+        "name": "Price & risk check (M < S < A, R:R ≥ 2:1, sizing caps)",
+        "state": "N/A",
+        "detail": "Requires valid 4h failed retest first. Default caps: min(10% BTC, $10,000, 0.5%·E/(R−B))."
+      },
+      {
+        "step": 5,
+        "name": "Buyback exit & 21-day clock",
+        "state": "N/A",
+        "detail": "No active paper rotation. Net proceeds stay isolated from untouched USDT reserve when active."
+      }
+    ],
+    "recent_h4": [
+      {
+        "open_utc": "2026-12-23 16:00 UTC",
+        "close_utc": "2026-12-23 20:00 UTC",
+        "close_myt": "2026-12-24 04:00 MYT (UTC+8)",
+        "open": 46677.58,
+        "high": 47160.02,
+        "low": 46646.12,
+        "close": 47087.08,
+        "volume": 2960.56,
+        "taker_buy_share_pct": 42.35
+      },
+      {
+        "open_utc": "2026-12-23 20:00 UTC",
+        "close_utc": "2026-12-24 00:00 UTC",
+        "close_myt": "2026-12-24 08:00 MYT (UTC+8)",
+        "open": 47087.08,
+        "high": 47368.0,
+        "low": 46833.9,
+        "close": 47067.71,
+        "volume": 2840.23,
+        "taker_buy_share_pct": 56.88
+      },
+      {
+        "open_utc": "2026-12-24 00:00 UTC",
+        "close_utc": "2026-12-24 04:00 UTC",
+        "close_myt": "2026-12-24 12:00 MYT (UTC+8)",
+        "open": 47067.7,
+        "high": 47282.48,
+        "low": 46889.68,
+        "close": 47168.4,
+        "volume": 2127.67,
+        "taker_buy_share_pct": 48.66
+      },
+      {
+        "open_utc": "2026-12-24 04:00 UTC",
+        "close_utc": "2026-12-24 08:00 UTC",
+        "close_myt": "2026-12-24 16:00 MYT (UTC+8)",
+        "open": 47168.43,
+        "high": 47987.9,
+        "low": 47132.78,
+        "close": 47820.59,
+        "volume": 3148.31,
+        "taker_buy_share_pct": 53.59
+      },
+      {
+        "open_utc": "2026-12-24 08:00 UTC",
+        "close_utc": "2026-12-24 12:00 UTC",
+        "close_myt": "2026-12-24 20:00 MYT (UTC+8)",
+        "open": 47820.6,
+        "high": 48486.66,
+        "low": 47802.3,
+        "close": 48318.37,
+        "volume": 4703.99,
+        "taker_buy_share_pct": 52.82
+      },
+      {
+        "open_utc": "2026-12-24 12:00 UTC",
+        "close_utc": "2026-12-24 16:00 UTC",
+        "close_myt": "2026-12-25 00:00 MYT (UTC+8)",
+        "open": 48318.37,
+        "high": 49907.81,
+        "low": 48155.23,
+        "close": 49370.35,
+        "volume": 8729.63,
+        "taker_buy_share_pct": 52.11
+      },
+      {
+        "open_utc": "2026-12-24 16:00 UTC",
+        "close_utc": "2026-12-24 20:00 UTC",
+        "close_myt": "2026-12-25 04:00 MYT (UTC+8)",
+        "open": 49370.82,
+        "high": 49964.84,
+        "low": 48287.03,
+        "close": 48363.15,
+        "volume": 6673.31,
+        "taker_buy_share_pct": 49.69
+      },
+      {
+        "open_utc": "2026-12-24 20:00 UTC",
+        "close_utc": "2026-12-25 00:00 UTC",
+        "close_myt": "2026-12-25 08:00 MYT (UTC+8)",
+        "open": 48363.14,
+        "high": 49499.08,
+        "low": 48201.01,
+        "close": 49212.94,
+        "volume": 4837.56,
+        "taker_buy_share_pct": 56.93
+      }
+    ],
+    "paper_state": {
+      "consecutive_btc_losses": 0,
+      "active_rotation": null,
+      "journal": []
+    }
+  },
+  "p22_2": {
+    "as_of_date_utc": "2026-12-24",
+    "as_of_utc": "2026-12-24 23:59 UTC",
+    "total_daily_candles": 3417,
+    "total_record_days": 106,
+    "records_by_year": {
+      "2017": 40,
+      "2020": 11,
+      "2021": 23,
+      "2024": 20,
+      "2025": 12
+    },
+    "latest_ath": {
+      "date_utc": "2025-10-06",
+      "high": 126199.63,
+      "close": 124658.54,
+      "days_since": 444,
+      "current_close": 49212.94,
+      "drawdown_pct": -61.0,
+      "lowest_since_date_utc": "2026-12-05",
+      "lowest_since_price": 40832.87,
+      "max_drawdown_since_ath_pct": -67.64,
+      "lowest_vs_69k_pct": -40.82
+    },
+    "flush_timer": {
+      "state": "CLEAR",
+      "active": false,
+      "reason": "444 days since last ATH (2025-10-06); 10-day First-Week Flush timer is inactive.",
+      "armed": false,
+      "day_number": 444,
+      "close_minus_10_level": 112192.69,
+      "wick_minus_17_level": 104745.69,
+      "wick_minus_44_level": 70671.79,
+      "first_close_10_day": 5,
+      "first_low_17_day": 4,
+      "deepest_low_day": 4,
+      "deepest_depth_pct": 19.18
+    },
+    "base_rates": {
+      "record_days_eligible": 106,
+      "other_days_eligible": 3300,
+      "first_10pct_close_d3_8": {
+        "record": {
+          "hits": 27,
+          "total": 106,
+          "pct": 25.5
+        },
+        "other": {
+          "hits": 374,
+          "total": 3300,
+          "pct": 11.3
+        }
+      },
+      "deepest_17pct_low_d4_9": {
+        "record": {
+          "hits": 22,
+          "total": 106,
+          "pct": 20.8
+        },
+        "other": {
+          "hits": 265,
+          "total": 3300,
+          "pct": 8.0
+        }
+      },
+      "both_timing_tests": {
+        "record": {
+          "hits": 18,
+          "total": 106,
+          "pct": 17.0
+        },
+        "other": {
+          "hits": 193,
+          "total": 3300,
+          "pct": 5.8
+        }
+      },
+      "return_below_prior_ath": {
+        "within_21d_all": {
+          "hits": 95,
+          "total": 106,
+          "pct": 89.6
+        },
+        "eventually_all": {
+          "hits": 106,
+          "total": 106,
+          "pct": 100.0
+        },
+        "took_over_1y_count": 6,
+        "failed_daily_close_21d": {
+          "hits": 49,
+          "total": 49,
+          "pct": 100.0
+        },
+        "held_daily_close_21d": {
+          "hits": 46,
+          "total": 57,
+          "pct": 80.7
+        }
+      }
+    },
+    "recent_record_days": [
+      {
+        "date_utc": "2025-07-14",
+        "old_high": 119488.0,
+        "new_high": 123218.0,
+        "close": 119841.18,
+        "closed_below_old_high": false
+      },
+      {
+        "date_utc": "2025-08-13",
+        "old_high": 123218.0,
+        "new_high": 123667.79,
+        "close": 123306.43,
+        "closed_below_old_high": false
+      },
+      {
+        "date_utc": "2025-08-14",
+        "old_high": 123667.79,
+        "new_high": 124474.0,
+        "close": 118295.09,
+        "closed_below_old_high": true
+      },
+      {
+        "date_utc": "2025-10-05",
+        "old_high": 124474.0,
+        "new_high": 125708.42,
+        "close": 123482.31,
+        "closed_below_old_high": true
+      },
+      {
+        "date_utc": "2025-10-06",
+        "old_high": 125708.42,
+        "new_high": 126199.63,
+        "close": 124658.54,
+        "closed_below_old_high": true
+      }
+    ]
+  },
+  "backtest": {
+    "range_start_utc": "2017-08-17",
+    "range_end_utc": "2026-12-24",
+    "cached_candidate_windows": 41,
+    "cache_updated": true,
+    "base": {
+      "execution_mode": "candle_open_simulation",
+      "fee_per_leg": 0.0015,
+      "delay_bars": 0,
+      "candidate_breakout_days": 41,
+      "valid_retests": 3,
+      "passed_risk_checks": 3,
+      "trades_executed": 3,
+      "distinct_rally_episodes": 3,
+      "episode_dates_utc": [
+        "2017-10-29",
+        "2021-02-14",
+        "2021-04-14"
+      ],
+      "wins": 1,
+      "losses": 2,
+      "start_btc": 1.0,
+      "end_btc": 1.00181077,
+      "net_btc_delta": 0.00181077,
+      "net_btc_pct": 0.1811,
+      "worst_trade_btc_pct": -0.8094,
+      "best_trade_btc_pct": 1.1912,
+      "max_shortfall_vs_hold_btc": -0.0099823,
+      "total_days_in_usdt": 7.84,
+      "paused_rule_would_trigger": 1,
+      "skipped_reasons": {
+        "retest_cancelled": 36,
+        "rotation_already_active": 2
+      },
+      "trades": [
+        {
+          "breakout_date_utc": "2017-10-29",
+          "entry_utc": "2017-10-30 08:00 UTC",
+          "entry_myt": "2017-10-30 16:00 MYT (UTC+8)",
+          "exit_utc": "2017-10-31 12:00 UTC",
+          "exit_myt": "2017-10-31 20:00 MYT (UTC+8)",
+          "A": 6171.0,
+          "M": 5601.03,
+          "R": 6189.88,
+          "S": 6123.3,
+          "B": 6104.94,
+          "rr_ratio": 5.9329,
+          "qty_sold_btc": 0.1,
+          "net_proceeds_usdt": 611.41,
+          "buyback_price": 6223.41,
+          "exit_priority": 1,
+          "exit_reason": "RALLY_RESUMES",
+          "days_in_usdt": 1.17,
+          "btc_delta": -0.0019038,
+          "btc_delta_pct": -0.1904,
+          "value_diff_usdt": -11.85,
+          "end_btc": 0.9980962,
+          "would_be_paused": false
+        },
+        {
+          "breakout_date_utc": "2021-02-14",
+          "entry_utc": "2021-02-15 04:00 UTC",
+          "entry_myt": "2021-02-15 12:00 MYT (UTC+8)",
+          "exit_utc": "2021-02-17 08:00 UTC",
+          "exit_myt": "2021-02-17 16:00 MYT (UTC+8)",
+          "A": 48985.8,
+          "M": 38494.79,
+          "R": 49707.43,
+          "S": 47120.31,
+          "B": 46979.06,
+          "rr_ratio": 3.1096,
+          "qty_sold_btc": 0.0998,
+          "net_proceeds_usdt": 4695.55,
+          "buyback_price": 51116.77,
+          "exit_priority": 1,
+          "exit_reason": "RALLY_RESUMES",
+          "days_in_usdt": 2.17,
+          "btc_delta": -0.0080785,
+          "btc_delta_pct": -0.8094,
+          "value_diff_usdt": -412.95,
+          "end_btc": 0.9900177,
+          "would_be_paused": false
+        },
+        {
+          "breakout_date_utc": "2021-04-14",
+          "entry_utc": "2021-04-16 00:00 UTC",
+          "entry_myt": "2021-04-16 08:00 MYT (UTC+8)",
+          "exit_utc": "2021-04-20 12:00 UTC",
+          "exit_myt": "2021-04-20 20:00 MYT (UTC+8)",
+          "A": 63777.77,
+          "M": 57923.12,
+          "R": 64854.0,
+          "S": 63158.74,
+          "B": 62969.41,
+          "rr_ratio": 2.6777,
+          "qty_sold_btc": 0.099,
+          "net_proceeds_usdt": 6243.34,
+          "buyback_price": 56266.83,
+          "exit_priority": 3,
+          "exit_reason": "CONFIRMED_BOUNCE",
+          "days_in_usdt": 4.5,
+          "btc_delta": 0.01179307,
+          "btc_delta_pct": 1.1912,
+          "value_diff_usdt": 663.56,
+          "end_btc": 1.00181077,
+          "would_be_paused": true
+        }
+      ]
+    },
+    "doubled_cost": {
+      "execution_mode": "candle_open_simulation",
+      "fee_per_leg": 0.003,
+      "delay_bars": 0,
+      "candidate_breakout_days": 41,
+      "valid_retests": 3,
+      "passed_risk_checks": 3,
+      "trades_executed": 3,
+      "distinct_rally_episodes": 3,
+      "episode_dates_utc": [
+        "2017-10-29",
+        "2021-02-14",
+        "2021-04-14"
+      ],
+      "wins": 1,
+      "losses": 2,
+      "start_btc": 1.0,
+      "end_btc": 1.00090277,
+      "net_btc_delta": 0.00090277,
+      "net_btc_pct": 0.0903,
+      "worst_trade_btc_pct": -0.8371,
+      "best_trade_btc_pct": 1.1576,
+      "max_shortfall_vs_hold_btc": -0.01055068,
+      "total_days_in_usdt": 7.84,
+      "paused_rule_would_trigger": 1,
+      "skipped_reasons": {
+        "retest_cancelled": 36,
+        "rotation_already_active": 2
+      },
+      "trades": [
+        {
+          "breakout_date_utc": "2017-10-29",
+          "entry_utc": "2017-10-30 08:00 UTC",
+          "entry_myt": "2017-10-30 16:00 MYT (UTC+8)",
+          "exit_utc": "2017-10-31 12:00 UTC",
+          "exit_myt": "2017-10-31 20:00 MYT (UTC+8)",
+          "A": 6171.0,
+          "M": 5601.03,
+          "R": 6189.88,
+          "S": 6123.3,
+          "B": 6086.62,
+          "rr_ratio": 4.7024,
+          "qty_sold_btc": 0.1,
+          "net_proceeds_usdt": 610.49,
+          "buyback_price": 6223.41,
+          "exit_priority": 1,
+          "exit_reason": "RALLY_RESUMES",
+          "days_in_usdt": 1.17,
+          "btc_delta": -0.00219855,
+          "btc_delta_pct": -0.2199,
+          "value_diff_usdt": -13.68,
+          "end_btc": 0.99780145,
+          "would_be_paused": false
+        },
+        {
+          "breakout_date_utc": "2021-02-14",
+          "entry_utc": "2021-02-15 04:00 UTC",
+          "entry_myt": "2021-02-15 12:00 MYT (UTC+8)",
+          "exit_utc": "2021-02-17 08:00 UTC",
+          "exit_myt": "2021-02-17 16:00 MYT (UTC+8)",
+          "A": 48985.8,
+          "M": 38494.79,
+          "R": 49707.43,
+          "S": 47120.31,
+          "B": 46838.01,
+          "rr_ratio": 2.9076,
+          "qty_sold_btc": 0.09978,
+          "net_proceeds_usdt": 4687.56,
+          "buyback_price": 51116.77,
+          "exit_priority": 1,
+          "exit_reason": "RALLY_RESUMES",
+          "days_in_usdt": 2.17,
+          "btc_delta": -0.00835213,
+          "btc_delta_pct": -0.8371,
+          "value_diff_usdt": -426.93,
+          "end_btc": 0.98944932,
+          "would_be_paused": false
+        },
+        {
+          "breakout_date_utc": "2021-04-14",
+          "entry_utc": "2021-04-16 00:00 UTC",
+          "entry_myt": "2021-04-16 08:00 MYT (UTC+8)",
+          "exit_utc": "2021-04-20 12:00 UTC",
+          "exit_myt": "2021-04-20 20:00 MYT (UTC+8)",
+          "A": 63777.77,
+          "M": 57923.12,
+          "R": 64854.0,
+          "S": 63158.74,
+          "B": 62780.36,
+          "rr_ratio": 2.3424,
+          "qty_sold_btc": 0.09894,
+          "net_proceeds_usdt": 6230.18,
+          "buyback_price": 56266.83,
+          "exit_priority": 3,
+          "exit_reason": "CONFIRMED_BOUNCE",
+          "days_in_usdt": 4.5,
+          "btc_delta": 0.01145345,
+          "btc_delta_pct": 1.1576,
+          "value_diff_usdt": 644.45,
+          "end_btc": 1.00090277,
+          "would_be_paused": true
+        }
+      ]
+    },
+    "delayed_fill": {
+      "execution_mode": "candle_open_simulation",
+      "fee_per_leg": 0.0015,
+      "delay_bars": 1,
+      "candidate_breakout_days": 41,
+      "valid_retests": 3,
+      "passed_risk_checks": 2,
+      "trades_executed": 2,
+      "distinct_rally_episodes": 2,
+      "episode_dates_utc": [
+        "2021-02-14",
+        "2021-04-14"
+      ],
+      "wins": 1,
+      "losses": 1,
+      "start_btc": 1.0,
+      "end_btc": 1.00524354,
+      "net_btc_delta": 0.00524354,
+      "net_btc_pct": 0.5244,
+      "worst_trade_btc_pct": -0.8079,
+      "best_trade_btc_pct": 1.3431,
+      "max_shortfall_vs_hold_btc": -0.00807878,
+      "total_days_in_usdt": 6.67,
+      "paused_rule_would_trigger": 0,
+      "skipped_reasons": {
+        "retest_cancelled": 37,
+        "price_outside_M_A": 1,
+        "rotation_already_active": 1
+      },
+      "trades": [
+        {
+          "breakout_date_utc": "2021-02-14",
+          "entry_utc": "2021-02-15 08:00 UTC",
+          "entry_myt": "2021-02-15 16:00 MYT (UTC+8)",
+          "exit_utc": "2021-02-17 12:00 UTC",
+          "exit_myt": "2021-02-17 20:00 MYT (UTC+8)",
+          "A": 48985.8,
+          "M": 38494.79,
+          "R": 49707.43,
+          "S": 47270.5,
+          "B": 47128.79,
+          "rr_ratio": 3.3483,
+          "qty_sold_btc": 0.1,
+          "net_proceeds_usdt": 4719.96,
+          "buyback_price": 51270.86,
+          "exit_priority": 1,
+          "exit_reason": "RALLY_RESUMES",
+          "days_in_usdt": 2.17,
+          "btc_delta": -0.00807878,
+          "btc_delta_pct": -0.8079,
+          "value_diff_usdt": -414.21,
+          "end_btc": 0.99192122,
+          "would_be_paused": false
+        },
+        {
+          "breakout_date_utc": "2021-04-14",
+          "entry_utc": "2021-04-16 04:00 UTC",
+          "entry_myt": "2021-04-16 12:00 MYT (UTC+8)",
+          "exit_utc": "2021-04-20 16:00 UTC",
+          "exit_myt": "2021-04-21 00:00 MYT (UTC+8)",
+          "A": 63777.77,
+          "M": 57923.12,
+          "R": 64854.0,
+          "S": 62942.41,
+          "B": 62753.72,
+          "rr_ratio": 2.3,
+          "qty_sold_btc": 0.09919,
+          "net_proceeds_usdt": 6233.89,
+          "buyback_price": 55323.18,
+          "exit_priority": 3,
+          "exit_reason": "CONFIRMED_BOUNCE",
+          "days_in_usdt": 4.5,
+          "btc_delta": 0.01332232,
+          "btc_delta_pct": 1.3431,
+          "value_diff_usdt": 737.03,
+          "end_btc": 1.00524354,
+          "would_be_paused": false
+        }
+      ]
+    }
+  }
+}

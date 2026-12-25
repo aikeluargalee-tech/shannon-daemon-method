@@ -1,0 +1,46 @@
+name: Update Shannon Daemon Monitor
+
+on:
+  schedule:
+    # 5 minutes after every 4h UTC candle close:
+    # 00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC
+    # 08:05, 12:05, 16:05, 20:05, 00:05, 04:05 MYT (UTC+8)
+    - cron: "5 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shannon-daemon-update
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch Binance BTCUSDT data and update dashboard snapshot
+        run: python scripts/update_monitor.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/ data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "Update monitor data snapshot ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

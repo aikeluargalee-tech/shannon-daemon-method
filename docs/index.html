@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shannon Daemon Method — BTC Failed Breakout v1.0 &amp; ATH Crash Monitor</title>
+  <meta name="description" content="Read-only paper-trading monitor for BTC Failed Breakout Strategy v1.0 (P22.1) and ATH Crash Early-Warning (P22.2) with Copy Data Packet export.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to dashboard</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">BINANCE BTC/USDT SPOT · READ-ONLY · PAPER TRADING ONLY</p>
+        <h1>Shannon Daemon Method</h1>
+        <p class="subtitle">
+          BTC Failed Breakout Strategy v1.0 (<code>P22.1</code>) &amp; ATH Crash Early-Warning (<code>P22.2</code>)
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button id="copy-packet-btn" type="button" class="btn-primary">
+          Copy Data Packet
+        </button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="container status-strip" aria-label="Live telemetry bar">
+      <div class="pill">
+        <span class="pill-label">Status</span>
+        <span id="top-status-badge" class="badge badge-neutral">LOADING</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Crash Warning</span>
+        <span id="top-crash-badge" class="badge badge-neutral">LOADING</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Data Health</span>
+        <span id="top-health-badge" class="badge badge-neutral">LOADING</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Packet</span>
+        <strong id="top-pack-num" class="mono">Pack #—</strong>
+      </div>
+      <div class="pill pill-wide">
+        <span class="pill-label">Updated</span>
+        <strong id="top-updated-utc" class="mono">— UTC</strong>
+        <span class="pill-sep" aria-hidden="true">/</span>
+        <strong id="top-updated-myt" class="mono">— MYT (UTC+8)</strong>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-stack">
+    <div class="callout-note" role="note">
+      <strong>Codename note:</strong> <em>Shannon Daemon Method</em> is a codename for this
+      <strong>asymmetric BTC failed-breakout rotation (v1.0)</strong> — it is
+      <strong>not</strong> classic 50/50 constant-rebalancing Shannon's Demon. No leverage, short selling, or live execution.
+    </div>
+
+    <div id="load-error" class="callout-error" role="alert" hidden></div>
+
+    <details class="packet-preview">
+      <summary>Preview AI Data Packet (<span id="packet-preview-meta" class="mono">Pack #—</span>)</summary>
+      <pre id="packet-preview-text" class="packet-pre" tabindex="0">Loading data packet…</pre>
+    </details>
+
+    <!-- SECTION 1: P22.1 -->
+    <section class="panel" aria-labelledby="p22-1-heading">
+      <div class="panel-header">
+        <div>
+          <p class="section-tag">SECTION 1 · P22.1</p>
+          <h2 id="p22-1-heading">Failed Breakout Strategy v1.0</h2>
+        </div>
+        <p id="p22-1-reason" class="panel-sub">—</p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Latest Completed Close</span>
+          <strong id="kpi-close" class="kpi-value mono">—</strong>
+          <span id="kpi-close-meta" class="kpi-meta mono">Day UTC —</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Prior ATH (A) — Next Day</span>
+          <strong id="kpi-ath-a" class="kpi-value mono">—</strong>
+          <span id="kpi-dist-a" class="kpi-meta mono">— from A</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">20-Day SMA (M) — Next Day</span>
+          <strong id="kpi-sma-m" class="kpi-value mono">—</strong>
+          <span id="kpi-dist-m" class="kpi-meta mono">— from M</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">1.10 × M Extension Gate</span>
+          <strong id="kpi-ext-10" class="kpi-value mono">—</strong>
+          <span id="kpi-ext-meta" class="kpi-meta">Daily high must reach ≥ 1.10 × M</span>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <div class="subcard">
+          <h3 id="checklist-heading">5-Step Rule Checklist</h3>
+          <ol id="rule-checklist" class="checklist" aria-labelledby="checklist-heading">
+            <li class="check-item"><span class="check-state badge badge-neutral">…</span><span>Loading rules…</span></li>
+          </ol>
+        </div>
+
+        <div class="subcard">
+          <div class="calc-head">
+            <h3>Simple Sizing Calculator</h3>
+            <div class="calc-mode" role="group" aria-label="Price scenario">
+              <button type="button" id="mode-live-btn" class="btn-chip active">Live Levels</button>
+              <button type="button" id="mode-example-btn" class="btn-chip">Spec Example</button>
+            </div>
+          </div>
+
+          <p id="calc-scenario-note" class="calc-note">
+            Saved in this browser. Default: 1 BTC + 46,000 USDT, 0.15% cost/leg.
+          </p>
+
+          <form id="calc-form" class="calc-form" autocomplete="off">
+            <label class="field">
+              <span>BTC Balance</span>
+              <input id="inp-btc" name="btc" type="number" step="0.0001" min="0" value="1">
+            </label>
+            <label class="field">
+              <span>USDT Reserve</span>
+              <input id="inp-usdt" name="usdt" type="number" step="100" min="0" value="46000">
+            </label>
+            <label class="field">
+              <span>Cost / Leg (%)</span>
+              <input id="inp-fee" name="fee" type="number" step="0.01" min="0" max="5" value="0.15">
+            </label>
+          </form>
+
+          <div class="calc-reset-row">
+            <button type="button" id="calc-reset-btn" class="btn-link">Reset defaults</button>
+            <span id="calc-ref-prices" class="mono small-muted">—</span>
+          </div>
+
+          <dl class="calc-outputs">
+            <div><dt>Portfolio Value (E)</dt><dd id="out-E" class="mono">—</dd></div>
+            <div><dt>Break-even Price (B)</dt><dd id="out-B" class="mono">—</dd></div>
+            <div><dt>Planned R:R (≥ 2:1)</dt><dd id="out-rr" class="mono">—</dd></div>
+            <div><dt>Max Sale Size (BTC)</dt><dd id="out-qty" class="mono">—</dd></div>
+            <div><dt>Est. Net Proceeds</dt><dd id="out-net" class="mono">—</dd></div>
+            <div><dt>Binding Cap</dt><dd id="out-cap">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 id="h4-table-caption" class="sub-heading">Recent Completed 4-Hour Candles</h3>
+      <div tabindex="0" role="region" aria-labelledby="h4-table-caption" class="table-wrapper">
+        <table class="responsive-table h4-table">
+          <thead>
+            <tr>
+              <th scope="col">Close (UTC)</th>
+              <th scope="col">Close MYT (UTC+8)</th>
+              <th scope="col" class="num">Open</th>
+              <th scope="col" class="num">High</th>
+              <th scope="col" class="num">Low</th>
+              <th scope="col" class="num">Close</th>
+              <th scope="col" class="num">Volume (BTC)</th>
+              <th scope="col" class="num">Taker-Buy %</th>
+            </tr>
+          </thead>
+          <tbody id="h4-tbody">
+            <tr><td colspan="8">Loading candles…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: P22.2 -->
+    <section class="panel" aria-labelledby="p22-2-heading">
+      <div class="panel-header">
+        <div>
+          <p class="section-tag">SECTION 2 · P22.2</p>
+          <h2 id="p22-2-heading">ATH &amp; Crash Early-Warning Monitor</h2>
+        </div>
+        <p id="p22-2-reason" class="panel-sub">—</p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Latest Binance ATH</span>
+          <strong id="p2-ath-price" class="kpi-value mono">—</strong>
+          <span id="p2-ath-date" class="kpi-meta mono">—</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Current Drawdown</span>
+          <strong id="p2-drawdown" class="kpi-value mono">—</strong>
+          <span id="p2-days-since" class="kpi-meta mono">— days since ATH</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Lowest Since ATH</span>
+          <strong id="p2-low-since" class="kpi-value mono">—</strong>
+          <span id="p2-low-meta" class="kpi-meta mono">—</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">10-Day Flush Levels</span>
+          <strong id="p2-flush-state" class="kpi-value">—</strong>
+          <span id="p2-flush-levels" class="kpi-meta mono">—</span>
+        </article>
+      </div>
+
+      <h3 id="rates-table-caption" class="sub-heading">Historical Base Rates (Binance Spot UTC Daily Candles)</h3>
+      <div tabindex="0" role="region" aria-labelledby="rates-table-caption" class="table-wrapper">
+        <table class="responsive-table rates-table">
+          <thead>
+            <tr>
+              <th scope="col">Event (After Day 0)</th>
+              <th scope="col" class="num">Record Days</th>
+              <th scope="col" class="num">Ordinary Days</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody id="rates-tbody">
+            <tr><td colspan="4">Loading historical base rates…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BACKTEST & PAPER LOG -->
+    <section class="panel" aria-labelledby="bt-heading">
+      <div class="panel-header">
+        <div>
+          <p class="section-tag">SECTION 3 · HISTORICAL VALIDATION</p>
+          <h2 id="bt-heading">Exact v1.0 Backtest (Candle-Open Simulation)</h2>
+        </div>
+        <p id="bt-range" class="panel-sub mono">—</p>
+      </div>
+
+      <div class="callout-warn" role="note">
+        <strong>Simulation disclosure:</strong> Historical results use the <strong>next completed 4h candle open</strong>
+        as a rough fill estimate (not guaranteed orderbook fills). Starting balance: <code>1.0 BTC + 46,000 USDT</code> untouched reserve.
+        Performance is exploratory; small sample sizes cannot establish a reliable edge.
+      </div>
+
+      <h3 id="bt-scenarios-caption" class="sub-heading">Scenario Comparison vs Buy-and-Hold (1.0000 BTC)</h3>
+      <div tabindex="0" role="region" aria-labelledby="bt-scenarios-caption" class="table-wrapper">
+        <table class="responsive-table scenarios-table">
+          <thead>
+            <tr>
+              <th scope="col">Scenario</th>
+              <th scope="col" class="num">Fee / Leg</th>
+              <th scope="col" class="num">Trades (Episodes)</th>
+              <th scope="col" class="num">Wins / Losses</th>
+              <th scope="col" class="num">End BTC</th>
+              <th scope="col" class="num">Net BTC %</th>
+              <th scope="col" class="num">Worst Trade %</th>
+              <th scope="col" class="num">Days in USDT</th>
+            </tr>
+          </thead>
+          <tbody id="bt-scenarios-tbody">
+            <tr><td colspan="8">Loading backtest scenarios…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="bt-trades-caption" class="sub-heading">Base Scenario Trade Log (0.15% / leg)</h3>
+      <div tabindex="0" role="region" aria-labelledby="bt-trades-caption" class="table-wrapper">
+        <table class="responsive-table trades-table">
+          <thead>
+            <tr>
+              <th scope="col">Breakout (UTC)</th>
+              <th scope="col">Entry (UTC / MYT)</th>
+              <th scope="col" class="num">Sell S</th>
+              <th scope="col" class="num">Buyback</th>
+              <th scope="col">Exit Reason</th>
+              <th scope="col" class="num">Sold BTC</th>
+              <th scope="col" class="num">BTC Δ %</th>
+              <th scope="col" class="num">End BTC</th>
+            </tr>
+          </thead>
+          <tbody id="bt-trades-tbody">
+            <tr><td colspan="8">Loading trades…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="bt-skip-summary" class="small-muted mono"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        All timestamps displayed strictly in <strong>UTC</strong> and <strong>MYT (UTC+8)</strong>.
+        Daily candle checks occur after <strong>08:00 MYT (00:00 UTC)</strong>.
+        GitHub Actions updates every 4 hours.
+      </p>
+      <p>
+        Source: Binance Spot public market data (<code>data-api.binance.vision</code>). Zero API keys. Research &amp; paper trading only.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
