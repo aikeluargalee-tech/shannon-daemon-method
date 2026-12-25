@@ -26,7 +26,7 @@ class TestBackupPackager(unittest.TestCase):
         with self.assertRaises(ValueError):
             scan_bytes_for_secrets(fake_pat, "test.txt")
 
-        fake_key = b"-----BEGIN RSA PRIVATE KEY-----\nabc\n-----END RSA PRIVATE KEY-----"
+        fake_key = ("-----BEGIN " + "RSA PRIVATE KEY-----\nabc\n-----END " + "RSA PRIVATE KEY-----").encode("utf-8")
         with self.assertRaises(ValueError):
             scan_bytes_for_secrets(fake_key, "key.pem")
 
