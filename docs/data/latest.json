@@ -5,34 +5,34 @@
   "mode": "PAPER_TRADING_ONLY",
   "symbol": "BTCUSDT",
   "venue": "Binance Spot (public data)",
-  "pack_number": 6,
-  "generated_at_iso_utc": "2026-12-25T23:53:16Z",
-  "generated_at_utc": "2026-12-25 23:53 UTC",
-  "generated_at_myt": "2026-12-26 07:53 MYT (UTC+8)",
+  "pack_number": 7,
+  "generated_at_iso_utc": "2026-12-26T05:42:09Z",
+  "generated_at_utc": "2026-12-26 05:42 UTC",
+  "generated_at_myt": "2026-12-26 13:42 MYT (UTC+8)",
   "data_health": {
     "ok": true,
     "status": "HEALTHY",
     "issues": [],
     "daily": {
       "ok": true,
-      "count": 3417,
-      "latest_open_utc": "2026-12-24 00:00 UTC",
-      "latest_date_utc": "2026-12-24",
+      "count": 3418,
+      "latest_open_utc": "2026-12-25 00:00 UTC",
+      "latest_date_utc": "2026-12-25",
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 23.89,
+      "stale_hours": 5.7,
       "issues": []
     },
     "h4": {
       "ok": true,
       "count": 60,
-      "latest_open_utc": "2026-12-25 16:00 UTC",
-      "latest_date_utc": "2026-12-25",
+      "latest_open_utc": "2026-12-26 00:00 UTC",
+      "latest_date_utc": "2026-12-26",
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 3.89,
+      "stale_hours": 1.7,
       "issues": []
     },
     "sources": [
@@ -43,28 +43,28 @@
     "status": "HOLD",
     "status_reason": "No failed breakout above prior ATH on the latest completed UTC daily candle.",
     "latest_daily_candle": {
-      "date_utc": "2026-12-24",
-      "open_time_utc": "2026-12-24 00:00 UTC",
-      "close_myt": "2026-12-25 08:00 MYT (UTC+8)",
-      "open": 47067.7,
-      "high": 49964.84,
-      "low": 46889.68,
-      "close": 49212.94,
-      "volume": 30220.46,
-      "taker_buy_share_pct": 52.37
+      "date_utc": "2026-12-25",
+      "open_time_utc": "2026-12-25 00:00 UTC",
+      "close_myt": "2026-12-26 08:00 MYT (UTC+8)",
+      "open": 49212.94,
+      "high": 50704.68,
+      "low": 49100.0,
+      "close": 49907.12,
+      "volume": 23880.16,
+      "taker_buy_share_pct": 51.96
     },
     "levels_candidate_day": {
       "A": 126199.63,
-      "M": 46382.23,
-      "ext_10_level": 51020.45,
-      "high_vs_ext_10_pct": -2.07
+      "M": 46567.88,
+      "ext_10_level": 51224.66,
+      "high_vs_ext_10_pct": -1.02
     },
     "levels_next_day": {
       "A": 126199.63,
-      "M": 46567.88,
-      "ext_10_level": 51224.66,
-      "dist_to_A_pct": -61.0,
-      "dist_to_M_pct": 5.68
+      "M": 46909.3,
+      "ext_10_level": 51600.23,
+      "dist_to_A_pct": -60.45,
+      "dist_to_M_pct": 6.39
     },
     "gates": {
       "daily_breakout": false,
@@ -109,13 +109,13 @@
         "step": 1,
         "name": "Freeze A (prior ATH) & M (20d SMA)",
         "state": "PASS",
-        "detail": "Candidate day 2026-12-24: A = $126,199.63, M = $46,382.23 (next day: A = $126,199.63, M = $46,567.88)"
+        "detail": "Candidate day 2026-12-25: A = $126,199.63, M = $46,567.88 (next day: A = $126,199.63, M = $46,909.30)"
       },
       {
         "step": 2,
         "name": "Daily failed breakout (High > A, ≥ 1.10×M, M < Close < A)",
         "state": "WAIT",
-        "detail": "High $49,964.84 vs A $126,199.63 & 1.10×M $51,020.45; Close $49,212.94 (Low $46,889.68)"
+        "detail": "High $50,704.68 vs A $126,199.63 & 1.10×M $51,224.66; Close $49,907.12 (Low $49,100.00)"
       },
       {
         "step": 3,
@@ -137,28 +137,6 @@
       }
     ],
     "recent_h4": [
-      {
-        "open_utc": "2026-12-24 12:00 UTC",
-        "close_utc": "2026-12-24 16:00 UTC",
-        "close_myt": "2026-12-25 00:00 MYT (UTC+8)",
-        "open": 48318.37,
-        "high": 49907.81,
-        "low": 48155.23,
-        "close": 49370.35,
-        "volume": 8729.63,
-        "taker_buy_share_pct": 52.11
-      },
-      {
-        "open_utc": "2026-12-24 16:00 UTC",
-        "close_utc": "2026-12-24 20:00 UTC",
-        "close_myt": "2026-12-25 04:00 MYT (UTC+8)",
-        "open": 49370.82,
-        "high": 49964.84,
-        "low": 48287.03,
-        "close": 48363.15,
-        "volume": 6673.31,
-        "taker_buy_share_pct": 49.69
-      },
       {
         "open_utc": "2026-12-24 20:00 UTC",
         "close_utc": "2026-12-25 00:00 UTC",
@@ -224,6 +202,28 @@
         "close": 49462.01,
         "volume": 1576.1,
         "taker_buy_share_pct": 46.79
+      },
+      {
+        "open_utc": "2026-12-25 20:00 UTC",
+        "close_utc": "2026-12-26 00:00 UTC",
+        "close_myt": "2026-12-26 08:00 MYT (UTC+8)",
+        "open": 49462.0,
+        "high": 50299.0,
+        "low": 49277.1,
+        "close": 49907.12,
+        "volume": 3127.57,
+        "taker_buy_share_pct": 52.73
+      },
+      {
+        "open_utc": "2026-12-26 00:00 UTC",
+        "close_utc": "2026-12-26 04:00 UTC",
+        "close_myt": "2026-12-26 12:00 MYT (UTC+8)",
+        "open": 49907.11,
+        "high": 50143.45,
+        "low": 48867.83,
+        "close": 49024.12,
+        "volume": 4418.46,
+        "taker_buy_share_pct": 42.47
       }
     ],
     "paper_state": {
@@ -233,9 +233,9 @@
     }
   },
   "p22_2": {
-    "as_of_date_utc": "2026-12-24",
-    "as_of_utc": "2026-12-24 23:59 UTC",
-    "total_daily_candles": 3417,
+    "as_of_date_utc": "2026-12-25",
+    "as_of_utc": "2026-12-25 23:59 UTC",
+    "total_daily_candles": 3418,
     "total_record_days": 106,
     "records_by_year": {
       "2017": 40,
@@ -248,9 +248,9 @@
       "date_utc": "2025-10-06",
       "high": 126199.63,
       "close": 124658.54,
-      "days_since": 444,
-      "current_close": 49212.94,
-      "drawdown_pct": -61.0,
+      "days_since": 445,
+      "current_close": 49907.12,
+      "drawdown_pct": -60.45,
       "lowest_since_date_utc": "2026-12-05",
       "lowest_since_price": 40832.87,
       "max_drawdown_since_ath_pct": -67.64,
@@ -259,9 +259,9 @@
     "flush_timer": {
       "state": "CLEAR",
       "active": false,
-      "reason": "444 days since last ATH (2025-10-06); 10-day First-Week Flush timer is inactive.",
+      "reason": "445 days since last ATH (2025-10-06); 10-day First-Week Flush timer is inactive.",
       "armed": false,
-      "day_number": 444,
+      "day_number": 445,
       "close_minus_10_level": 112192.69,
       "wick_minus_17_level": 104745.69,
       "wick_minus_44_level": 70671.79,
@@ -272,7 +272,7 @@
     },
     "base_rates": {
       "record_days_eligible": 106,
-      "other_days_eligible": 3300,
+      "other_days_eligible": 3301,
       "first_10pct_close_d3_8": {
         "record": {
           "hits": 27,
@@ -281,7 +281,7 @@
         },
         "other": {
           "hits": 374,
-          "total": 3300,
+          "total": 3301,
           "pct": 11.3
         }
       },
@@ -293,7 +293,7 @@
         },
         "other": {
           "hits": 265,
-          "total": 3300,
+          "total": 3301,
           "pct": 8.0
         }
       },
@@ -305,7 +305,7 @@
         },
         "other": {
           "hits": 193,
-          "total": 3300,
+          "total": 3301,
           "pct": 5.8
         }
       },
@@ -373,7 +373,7 @@
   },
   "backtest": {
     "range_start_utc": "2017-08-17",
-    "range_end_utc": "2026-12-24",
+    "range_end_utc": "2026-12-25",
     "cached_candidate_windows": 41,
     "cache_updated": false,
     "base": {
