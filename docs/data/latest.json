@@ -5,10 +5,10 @@
   "mode": "PAPER_TRADING_ONLY",
   "symbol": "BTCUSDT",
   "venue": "Binance Spot (public data)",
-  "pack_number": 14,
-  "generated_at_iso_utc": "2026-12-28T06:05:13Z",
-  "generated_at_utc": "2026-12-28 06:05 UTC",
-  "generated_at_myt": "2026-12-28 14:05 MYT (UTC+8)",
+  "pack_number": 15,
+  "generated_at_iso_utc": "2026-12-28T18:55:37Z",
+  "generated_at_utc": "2026-12-28 18:55 UTC",
+  "generated_at_myt": "2026-12-29 02:55 MYT (UTC+8)",
   "data_health": {
     "ok": true,
     "status": "HEALTHY",
@@ -21,18 +21,18 @@
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 6.09,
+      "stale_hours": 18.93,
       "issues": []
     },
     "h4": {
       "ok": true,
       "count": 60,
-      "latest_open_utc": "2026-12-28 00:00 UTC",
+      "latest_open_utc": "2026-12-28 12:00 UTC",
       "latest_date_utc": "2026-12-28",
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 2.09,
+      "stale_hours": 2.93,
       "issues": []
     },
     "sources": [
@@ -138,39 +138,6 @@
     ],
     "recent_h4": [
       {
-        "open_utc": "2026-12-26 20:00 UTC",
-        "close_utc": "2026-12-27 00:00 UTC",
-        "close_myt": "2026-12-27 08:00 MYT (UTC+8)",
-        "open": 49504.35,
-        "high": 49504.35,
-        "low": 48966.67,
-        "close": 49345.75,
-        "volume": 2260.8,
-        "taker_buy_share_pct": 49.48
-      },
-      {
-        "open_utc": "2026-12-27 00:00 UTC",
-        "close_utc": "2026-12-27 04:00 UTC",
-        "close_myt": "2026-12-27 12:00 MYT (UTC+8)",
-        "open": 49346.4,
-        "high": 49471.62,
-        "low": 49142.18,
-        "close": 49297.83,
-        "volume": 1051.39,
-        "taker_buy_share_pct": 52.5
-      },
-      {
-        "open_utc": "2026-12-27 04:00 UTC",
-        "close_utc": "2026-12-27 08:00 UTC",
-        "close_myt": "2026-12-27 16:00 MYT (UTC+8)",
-        "open": 49297.83,
-        "high": 49681.0,
-        "low": 49183.2,
-        "close": 49610.6,
-        "volume": 1313.68,
-        "taker_buy_share_pct": 55.76
-      },
-      {
         "open_utc": "2026-12-27 08:00 UTC",
         "close_utc": "2026-12-27 12:00 UTC",
         "close_myt": "2026-12-27 20:00 MYT (UTC+8)",
@@ -224,6 +191,39 @@
         "close": 48596.84,
         "volume": 3835.22,
         "taker_buy_share_pct": 39.76
+      },
+      {
+        "open_utc": "2026-12-28 04:00 UTC",
+        "close_utc": "2026-12-28 08:00 UTC",
+        "close_myt": "2026-12-28 16:00 MYT (UTC+8)",
+        "open": 48596.83,
+        "high": 48604.3,
+        "low": 47676.34,
+        "close": 48008.42,
+        "volume": 3525.82,
+        "taker_buy_share_pct": 44.55
+      },
+      {
+        "open_utc": "2026-12-28 08:00 UTC",
+        "close_utc": "2026-12-28 12:00 UTC",
+        "close_myt": "2026-12-28 20:00 MYT (UTC+8)",
+        "open": 48008.23,
+        "high": 48454.92,
+        "low": 47919.3,
+        "close": 48152.4,
+        "volume": 2272.23,
+        "taker_buy_share_pct": 53.63
+      },
+      {
+        "open_utc": "2026-12-28 12:00 UTC",
+        "close_utc": "2026-12-28 16:00 UTC",
+        "close_myt": "2026-12-29 00:00 MYT (UTC+8)",
+        "open": 48152.41,
+        "high": 48957.08,
+        "low": 48109.1,
+        "close": 48553.92,
+        "volume": 3515.9,
+        "taker_buy_share_pct": 50.3
       }
     ],
     "paper_state": {
