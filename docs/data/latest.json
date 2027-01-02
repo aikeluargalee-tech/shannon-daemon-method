@@ -5,34 +5,34 @@
   "mode": "PAPER_TRADING_ONLY",
   "symbol": "BTCUSDT",
   "venue": "Binance Spot (public data)",
-  "pack_number": 26,
-  "generated_at_iso_utc": "2027-01-01T22:11:38Z",
-  "generated_at_utc": "2027-01-01 22:11 UTC",
-  "generated_at_myt": "2027-01-02 06:11 MYT (UTC+8)",
+  "pack_number": 27,
+  "generated_at_iso_utc": "2027-01-02T05:55:04Z",
+  "generated_at_utc": "2027-01-02 05:55 UTC",
+  "generated_at_myt": "2027-01-02 13:55 MYT (UTC+8)",
   "data_health": {
     "ok": true,
     "status": "HEALTHY",
     "issues": [],
     "daily": {
       "ok": true,
-      "count": 3424,
-      "latest_open_utc": "2026-12-31 00:00 UTC",
-      "latest_date_utc": "2026-12-31",
+      "count": 3425,
+      "latest_open_utc": "2027-01-01 00:00 UTC",
+      "latest_date_utc": "2027-01-01",
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 22.19,
+      "stale_hours": 5.92,
       "issues": []
     },
     "h4": {
       "ok": true,
       "count": 60,
-      "latest_open_utc": "2027-01-01 16:00 UTC",
-      "latest_date_utc": "2027-01-01",
+      "latest_open_utc": "2027-01-02 00:00 UTC",
+      "latest_date_utc": "2027-01-02",
       "gaps_count": 0,
       "gaps": [],
       "zero_volume_recent": 0,
-      "stale_hours": 2.19,
+      "stale_hours": 1.92,
       "issues": []
     },
     "sources": [
@@ -43,32 +43,32 @@
     "status": "HOLD",
     "status_reason": "No failed breakout above prior ATH on the latest completed UTC daily candle.",
     "latest_daily_candle": {
-      "date_utc": "2026-12-31",
-      "open_time_utc": "2026-12-31 00:00 UTC",
-      "close_myt": "2027-01-01 08:00 MYT (UTC+8)",
-      "open": 49999.99,
-      "high": 51691.63,
-      "low": 48874.01,
-      "close": 49382.95,
-      "volume": 27404.59,
-      "taker_buy_share_pct": 52.78
+      "date_utc": "2027-01-01",
+      "open_time_utc": "2027-01-01 00:00 UTC",
+      "close_myt": "2027-01-02 08:00 MYT (UTC+8)",
+      "open": 49382.95,
+      "high": 49657.06,
+      "low": 47021.51,
+      "close": 47381.01,
+      "volume": 17102.49,
+      "taker_buy_share_pct": 49.83
     },
     "levels_candidate_day": {
       "A": 126199.63,
-      "M": 47268.75,
-      "ext_10_level": 51995.63,
-      "high_vs_ext_10_pct": -0.58
+      "M": 47389.75,
+      "ext_10_level": 52128.73,
+      "high_vs_ext_10_pct": -4.74
     },
     "levels_next_day": {
       "A": 126199.63,
-      "M": 47389.75,
-      "ext_10_level": 52128.73,
-      "dist_to_A_pct": -60.87,
-      "dist_to_M_pct": 4.21
+      "M": 47377.54,
+      "ext_10_level": 52115.29,
+      "dist_to_A_pct": -62.46,
+      "dist_to_M_pct": 0.01
     },
     "gates": {
       "daily_breakout": false,
-      "daily_failed_close": true,
+      "daily_failed_close": false,
       "daily_setup_hit": false,
       "crash_warning_clear": true,
       "data_health_ok": true,
@@ -109,13 +109,13 @@
         "step": 1,
         "name": "Freeze A (prior ATH) & M (20d SMA)",
         "state": "PASS",
-        "detail": "Candidate day 2026-12-31: A = $126,199.63, M = $47,268.75 (next day: A = $126,199.63, M = $47,389.75)"
+        "detail": "Candidate day 2027-01-01: A = $126,199.63, M = $47,389.75 (next day: A = $126,199.63, M = $47,377.54)"
       },
       {
         "step": 2,
         "name": "Daily failed breakout (High > A, ≥ 1.10×M, M < Close < A)",
         "state": "WAIT",
-        "detail": "High $51,691.63 vs A $126,199.63 & 1.10×M $51,995.63; Close $49,382.95 (Low $48,874.01)"
+        "detail": "High $49,657.06 vs A $126,199.63 & 1.10×M $52,128.73; Close $47,381.01 (Low $47,021.51)"
       },
       {
         "step": 3,
@@ -137,28 +137,6 @@
       }
     ],
     "recent_h4": [
-      {
-        "open_utc": "2026-12-31 12:00 UTC",
-        "close_utc": "2026-12-31 16:00 UTC",
-        "close_myt": "2027-01-01 00:00 MYT (UTC+8)",
-        "open": 51068.97,
-        "high": 51234.56,
-        "low": 49645.02,
-        "close": 49647.44,
-        "volume": 5187.16,
-        "taker_buy_share_pct": 44.53
-      },
-      {
-        "open_utc": "2026-12-31 16:00 UTC",
-        "close_utc": "2026-12-31 20:00 UTC",
-        "close_myt": "2027-01-01 04:00 MYT (UTC+8)",
-        "open": 49647.44,
-        "high": 49783.06,
-        "low": 48874.01,
-        "close": 49342.73,
-        "volume": 4484.43,
-        "taker_buy_share_pct": 53.79
-      },
       {
         "open_utc": "2026-12-31 20:00 UTC",
         "close_utc": "2027-01-01 00:00 UTC",
@@ -224,6 +202,28 @@
         "close": 49089.83,
         "volume": 1605.73,
         "taker_buy_share_pct": 53.58
+      },
+      {
+        "open_utc": "2027-01-01 20:00 UTC",
+        "close_utc": "2027-01-02 00:00 UTC",
+        "close_myt": "2027-01-02 08:00 MYT (UTC+8)",
+        "open": 49089.82,
+        "high": 49142.82,
+        "low": 47021.51,
+        "close": 47381.01,
+        "volume": 6164.75,
+        "taker_buy_share_pct": 46.53
+      },
+      {
+        "open_utc": "2027-01-02 00:00 UTC",
+        "close_utc": "2027-01-02 04:00 UTC",
+        "close_myt": "2027-01-02 12:00 MYT (UTC+8)",
+        "open": 47381.01,
+        "high": 47405.62,
+        "low": 46411.19,
+        "close": 47291.41,
+        "volume": 4974.61,
+        "taker_buy_share_pct": 44.18
       }
     ],
     "paper_state": {
@@ -233,9 +233,9 @@
     }
   },
   "p22_2": {
-    "as_of_date_utc": "2026-12-31",
-    "as_of_utc": "2026-12-31 23:59 UTC",
-    "total_daily_candles": 3424,
+    "as_of_date_utc": "2027-01-01",
+    "as_of_utc": "2027-01-01 23:59 UTC",
+    "total_daily_candles": 3425,
     "total_record_days": 106,
     "records_by_year": {
       "2017": 40,
@@ -248,9 +248,9 @@
       "date_utc": "2025-10-06",
       "high": 126199.63,
       "close": 124658.54,
-      "days_since": 451,
-      "current_close": 49382.95,
-      "drawdown_pct": -60.87,
+      "days_since": 452,
+      "current_close": 47381.01,
+      "drawdown_pct": -62.46,
       "lowest_since_date_utc": "2026-12-05",
       "lowest_since_price": 40832.87,
       "max_drawdown_since_ath_pct": -67.64,
@@ -259,9 +259,9 @@
     "flush_timer": {
       "state": "CLEAR",
       "active": false,
-      "reason": "451 days since last ATH (2025-10-06); 10-day First-Week Flush timer is inactive.",
+      "reason": "452 days since last ATH (2025-10-06); 10-day First-Week Flush timer is inactive.",
       "armed": false,
-      "day_number": 451,
+      "day_number": 452,
       "close_minus_10_level": 112192.69,
       "wick_minus_17_level": 104745.69,
       "wick_minus_44_level": 70671.79,
@@ -272,7 +272,7 @@
     },
     "base_rates": {
       "record_days_eligible": 106,
-      "other_days_eligible": 3307,
+      "other_days_eligible": 3308,
       "first_10pct_close_d3_8": {
         "record": {
           "hits": 27,
@@ -281,7 +281,7 @@
         },
         "other": {
           "hits": 374,
-          "total": 3307,
+          "total": 3308,
           "pct": 11.3
         }
       },
@@ -293,7 +293,7 @@
         },
         "other": {
           "hits": 265,
-          "total": 3307,
+          "total": 3308,
           "pct": 8.0
         }
       },
@@ -305,7 +305,7 @@
         },
         "other": {
           "hits": 193,
-          "total": 3307,
+          "total": 3308,
           "pct": 5.8
         }
       },
@@ -373,7 +373,7 @@
   },
   "backtest": {
     "range_start_utc": "2017-08-17",
-    "range_end_utc": "2026-12-31",
+    "range_end_utc": "2027-01-01",
     "cached_candidate_windows": 41,
     "cache_updated": false,
     "base": {
